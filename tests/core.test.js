@@ -60,6 +60,19 @@ const newTasks=[{id:"a"},{id:"b"},{id:"c"},{id:"x"}];
 const oldEntries=[{id:"student",name:"Anna",points:[4,7,2]}];
 assert.deepEqual(reconcilePointsByTaskId(oldEntries,oldTasks,newTasks)[0].points,[4,7,null,2]);
 assert.equal(removedScoredValues(oldEntries,oldTasks,newTasks).length,0);
+
+// Ohne Namensliste: Entfernen einer Aufgabe warnt mit eindeutigen entryIds und loescht nur diese Spalte.
+const noRosterTasks=[{id:"t1"},{id:"t2"},{id:"t3"},{id:"t4"}];
+const noRosterAfter=[{id:"t1"},{id:"t3"},{id:"t4"}];
+const noRosterEntries=[{id:"e1",name:"",points:[5,6,7,8]},{id:"e2",name:"",points:[1,2,3,4]}];
+const lost=removedScoredValues(noRosterEntries,noRosterTasks,noRosterAfter);
+assert.equal(lost.length,2,"Zwei gespeicherte Punktewerte in der geloeschten Spalte");
+assert.equal(new Set(lost.map(x=>x.entryId)).size,2,"Beide unbenannten Eintraege muessen getrennt gezaehlt werden");
+assert.deepEqual(reconcilePointsByTaskId(noRosterEntries,noRosterTasks,noRosterAfter),[
+  {id:"e1",name:"",points:[5,7,8]},
+  {id:"e2",name:"",points:[1,3,4]}
+],"Nur die entfernte Spalte darf verschwinden, alle Eintraege bleiben erhalten");
+
 assert.equal(studentNavigationAction({targetHasPoints:false,hasFreshInput:true,canTransfer:true}),"carry");
 assert.equal(studentNavigationAction({targetHasPoints:false,hasFreshInput:false,canTransfer:true}),"clear");
 assert.equal(studentNavigationAction({targetHasPoints:true,hasFreshInput:true,canTransfer:true}),"load");

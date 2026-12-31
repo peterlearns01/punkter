@@ -10,7 +10,7 @@ export function removedScoredValues(entries,oldTasks,newTasks){
   return entries.flatMap(entry=>oldTasks.flatMap((task,index)=>{
     const value=entry.points?.[index];
     return !newIds.has(task.id)&&value!==null&&value!==undefined&&value!==""
-      ?[{entryName:entry.name||"(ohne Namen)",taskId:task.id,taskIndex:index,value}]:[];
+      ?[{entryId:entry.id,entryName:entry.name||"(ohne Namen)",taskId:task.id,taskIndex:index,value}]:[];
   }));
 }
 export function studentNavigationAction({targetHasPoints,hasFreshInput,canTransfer}){

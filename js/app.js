@@ -46,7 +46,13 @@ if(themeToggle)themeToggle.addEventListener("change",()=>{localStorage.setItem(T
 function getGradeTable(list=activeList){return list?.gradeTableId?grades.find(g=>g.id===list.gradeTableId)||null:null;}
 function listMaxima(list){return [...list.tasks,...list.extras].map(t=>t.max);}
 function regularMax(list){return list.tasks.reduce((s,t)=>s+Number(t.max||0),0);}
-function persistList(){if(!activeList)return Promise.resolve();activeList.updatedAt=new Date().toISOString();return put("lists",activeList);}
+function persistList(){
+  if(!activeList)return Promise.resolve();
+  activeList.updatedAt=new Date().toISOString();
+  const idx=lists.findIndex(l=>l.id===activeList.id);
+  if(idx>=0)lists[idx]=activeList;
+  return put("lists",activeList);
+}
 async function refreshData(){
   [lists,grades,rosters]=await Promise.all([getAll("lists"),getAll("grades"),getAll("rosters")]);
   const activeId=await getMeta("activeListId");
@@ -263,7 +269,10 @@ async function closeActiveList(){
   activeList.active=false;await put("lists",activeList);await setMeta("activeListId",null);
   activeList=null;selectedEntryId=null;calc.clear();await reloadLists();updateAll();setView("lists");toast("Korrekturliste geschlossen.");
 }
-async function reloadLists(){[lists,grades,rosters]=await Promise.all([getAll("lists"),getAll("grades"),getAll("rosters")]);}
+async function reloadLists(){
+  [lists,grades,rosters]=await Promise.all([getAll("lists"),getAll("grades"),getAll("rosters")]);
+  if(activeList){activeList=lists.find(l=>l.id===activeList.id)||null;}
+}
 async function deleteList(id){
   const list=lists.find(l=>l.id===id);if(!list)return;
   showModal("Korrekturliste löschen",`<p>„${escapeHTML(list.name)}“ und alle darin gespeicherten Ergebnisse werden endgültig gelöscht.</p>`,[
@@ -277,7 +286,7 @@ function taskRowHTML(task,index,kind){
   return `<div class="task-editor-row" data-kind="${kind}" data-id="${escapeHTML(task.id)}"><label class="task-label" for="${fieldId}">${label}</label><input id="${fieldId}" name="${fieldId}" type="number" min="0.01" step="0.01" class="task-max" value="${escapeHTML(task.max)}" aria-label="${label} Maximalpunkte"><button type="button" class="remove-task" title="Aufgabe entfernen" aria-label="Aufgabe entfernen">×</button></div>`;
 }
 function openListEditor(id=null){
-  const original=id?lists.find(l=>l.id===id):null;
+  const original=id?(activeList?.id===id?activeList:lists.find(l=>l.id===id)):null;
   const isNew=!original;
   const list=original?structuredClone(original):{
     id:uid(),name:"Neue Korrekturliste",
@@ -334,7 +343,7 @@ async function saveListEditor(oldList,isNew,originalSnapshot=oldList){
   const removed=oldAll.filter(t=>!newIds.has(t.id));
   const lostValues=removedScoredValues(originalSnapshot.entries,oldAll,newAll);
   if(lostValues.length){
-    const affected=[...new Set(lostValues.map(x=>x.name))];
+    const affected=[...new Set(lostValues.map(x=>x.entryId))];
     if(!confirm(`Achtung: Beim Entfernen von ${removed.length} Aufgabe(n) gehen ${lostValues.length} gespeicherte Punktewerte aus ${affected.length} Einträgen verloren.
 
 Betroffen sind: ${removed.map(t=>{const i=oldAll.findIndex(x=>x.id===t.id);return i<originalSnapshot.tasks.length?`Aufgabe ${i+1}`:`Zusatzaufgabe ${i-originalSnapshot.tasks.length+1}`;}).join(", ")}.
