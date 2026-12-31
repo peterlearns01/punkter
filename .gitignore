@@ -1,0 +1,27 @@
+# Local Netlify folder
+.netlify/
+
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment / local secrets
+.env
+.env.*
+*.local
+
+# Logs & temp files
+*.log
+*.tmp
+*.bak
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Exported Punkter backups
+Punkter_Backup_*.json

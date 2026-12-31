@@ -1,0 +1,10 @@
+Punkter• – Version 0.8.1
+
+Diese Version ist eine rein lokale Web-App ohne Benutzerkonto, Cloud-Synchronisierung oder Netlify Functions.
+
+Veröffentlichung bei Netlify (CLI):
+1. Im Projektordner `netlify.cmd deploy --prod --dir=.` ausführen (oder `netlify deploy --prod --dir=.` in Git Bash/CMD).
+2. Für einen Vorschau-Deploy vorab ohne `--prod`: `netlify.cmd deploy --dir=.`.
+3. Die bestehende Site punkter.netlify.app ist über `.netlify/state.json` (nicht versioniert) verknüpft und wird weiterverwendet.
+
+Wichtig: Die vorhandenen lokalen Daten auf jedem Gerät bleiben erhalten, da dieselbe IndexedDB-Datenbank weiterverwendet wird. PC und iPhone haben jeweils eigene lokale Datenbestände. Zum Übertragen auf ein anderes Gerät „Daten exportieren“ verwenden. Die Exportdatei ist verschlüsselt; verwende auf allen Geräten dasselbe Backup-Passwort.

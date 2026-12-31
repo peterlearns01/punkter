@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8eaed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Punkter•">
+  <meta name="description" content="Punkter• – der Punkterechner für die Korrektur von Klassenarbeiten.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/app.css">
+  <title>Punkter• 0.8.1</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="brand-header hidden" aria-label="Punkter">
+      <div class="brand-wordmark">Punkter<span>.</span></div>
+    </header>
+    <main id="view-root">
+      <section class="view active" id="view-calculator" aria-label="Rechner">
+        <section class="calculator-card">
+          <div class="calculator-brand">Punkter<span>.</span></div>
+          <div class="display-panel">
+            <div class="student-selector hidden" id="student-selector"><button type="button" class="student-arrow" id="student-prev" aria-label="Vorheriger Schüler">◀</button><div class="student-name" id="student-name"></div><button type="button" class="student-arrow" id="student-next" aria-label="Nächster Schüler">▶</button></div>
+            <div class="expression" id="expression" aria-label="Rechnung"></div>
+            <div class="display-main" id="display-main" aria-live="polite">0</div>
+            <div class="display-feedback">
+              <div class="display-percent" id="display-percent"></div>
+              <div class="display-grade" id="display-grade"></div>
+            </div>
+            <div class="display-meta" id="display-meta"></div>
+          </div>
+          <div class="calculator-grid" id="calculator-grid">
+            <button class="calc-key utility" data-key="clear">C</button>
+            <button class="calc-key utility" data-key="backspace" aria-label="Letzte Eingabe löschen">⌫</button>
+            <button class="calc-key operator" data-key="/">÷</button>
+            <button class="calc-key operator" data-key="*">×</button>
+
+            <button class="calc-key" data-key="7">7</button>
+            <button class="calc-key" data-key="8">8</button>
+            <button class="calc-key" data-key="9">9</button>
+            <button class="calc-key operator" data-key="-">−</button>
+
+            <button class="calc-key" data-key="4">4</button>
+            <button class="calc-key" data-key="5">5</button>
+            <button class="calc-key" data-key="6">6</button>
+            <button class="calc-key operator plus-key" data-key="+">+</button>
+
+            <button class="calc-key" data-key="1">1</button>
+            <button class="calc-key" data-key="2">2</button>
+            <button class="calc-key" data-key="3">3</button>
+
+            <button class="calc-key zero-key" data-key="0">0</button>
+            <button class="calc-key decimal-key" data-key=".">,</button>
+            <button class="calc-key half-key" data-key="half">,5</button>
+            <button class="calc-key equals-key" data-key="equals">=</button>
+            <button class="calc-key transfer-key" id="transfer-button" data-key="transfer" disabled>⇒</button>
+          </div>
+          <div class="calculator-hint" id="calculator-hint">Mit Tastatur oder Tasten eingeben. C löscht die Rechnung.</div>
+        </section>
+      </section>
+
+      <section class="view" id="view-table" aria-label="Ergebnistabelle">
+        <div class="view-heading">
+          <div>
+            <div class="eyebrow">ERGEBNISSE</div>
+            <h1 id="table-title">Keine aktive Liste</h1>
+            <p id="table-subtitle" class="muted">Erstelle oder öffne eine Korrekturliste.</p>
+          </div>
+          <button class="icon-button" id="table-settings-button" aria-label="Listeneinstellungen" title="Listeneinstellungen">⚙</button>
+        </div>
+        <div id="table-empty" class="empty-state">
+          <div class="empty-icon">▦</div>
+          <h2>Noch keine Korrekturliste</h2>
+          <p>Lege eine Liste mit Aufgaben und Maximalpunkten an. Danach kannst du Ergebnisse aus dem Rechner übernehmen.</p>
+          <button class="primary-button" id="empty-create-list">Neue Korrekturliste</button>
+        </div>
+        <div id="table-content" class="table-card hidden">
+          <div class="table-toolbar">
+            <div class="table-count" id="table-count">0 Einträge</div>
+            <div class="button-row"><button class="small-button" id="add-table-name-button">＋ Name</button><button class="small-button" id="export-current-button">Exportieren</button></div>
+          </div>
+          <div class="table-scroll" id="result-table-wrap"></div>
+          <div class="table-footnote">Tipp: Aufgabenpunkte und Namen direkt antippen, um sie zu ändern.</div>
+        </div>
+      </section>
+
+      <section class="view" id="view-lists" aria-label="Einstellungen">
+        <div class="view-heading">
+          <div>
+            <div class="eyebrow">VERWALTUNG</div>
+            <h1>Einstellungen</h1>
+            <p class="muted">Nur eine Korrekturliste kann aktiv sein.</p>
+          </div>
+          <button class="primary-button compact" id="new-list-button">＋ Neu</button>
+        </div>
+        <div id="lists-container" class="lists-container"></div>
+        <section class="utility-card">
+          <h2>Namenslisten</h2>
+          <p class="muted">Klassen- und Kurslisten anlegen und in Korrekturlisten verwenden.</p>
+          <button class="secondary-button" id="manage-rosters-button">Namenslisten verwalten</button>
+        </section>
+        <section class="utility-card">
+          <h2>Notentabellen</h2>
+          <p class="muted">Eigene Prozentgrenzen erstellen und für mehrere Korrekturlisten verwenden.</p>
+          <button class="secondary-button" id="manage-grades-button">Notentabellen verwalten</button>
+        </section>
+        <section class="utility-card" id="backup-card">
+          <h2>Datensicherung und Wiederherstellung</h2>
+          <div class="backup-database" id="backup-database"><strong>Lokale Datenbank</strong><span id="backup-database-detail">Daten auf diesem Gerät</span></div>
+          <button class="primary-button" id="backup-create-button">＋ Jetzt Backup anlegen</button>
+          <div class="button-row">
+            <button class="secondary-button" id="backup-export-button">Daten exportieren</button>
+            <button class="secondary-button" id="backup-import-button">Daten importieren</button>
+          </div>
+          <input type="file" id="backup-file-input" accept=".punkter,.json,application/json" hidden>
+          <h3 class="backup-list-heading">Vorhandene Backups</h3>
+          <div id="backup-list" class="backup-list"><p class="muted">Noch keine Backups vorhanden.</p></div>
+        </section>
+        <section class="utility-card appearance-card">
+          <h2>Darstellung</h2>
+          <p class="muted">Wähle das Erscheinungsbild der App.</p>
+          <label class="theme-setting" for="dark-mode-toggle">
+            <span><strong>Dunkelmodus</strong><small>Abgedunkelte Darstellung für alle Bereiche</small></span>
+            <input type="checkbox" id="dark-mode-toggle" role="switch">
+          </label>
+        </section>
+        <section class="utility-card help-card">
+          <h2>Hilfe</h2>
+          <p class="muted">Anleitung zur Bedienung und Versionsinformationen.</p>
+          <button class="secondary-button" id="help-button">Hilfe öffnen</button>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+      <button class="nav-item active" data-view="calculator">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.8" width="14" height="18.4" rx="2.4"/><rect x="8" y="5.8" width="8" height="3.2" rx=".6"/><path d="M8 12h1.5m2.8 0h1.5m2.7 0h.1M8 15.5h1.5m2.8 0h1.5m2.7 0h.1M8 19h1.5m2.8 0h1.5"/></svg>
+        
+      </button>
+      <button class="nav-item" data-view="table">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M10 9.5V20"/></svg>
+        
+      </button>
+      <button class="nav-item" data-view="lists">
+        <svg class="nav-icon gear-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.4v-2.6h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.1H15v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1V14h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="modal" class="app-modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Dialog</h2>
+      <button class="icon-button" id="modal-close" aria-label="Schließen">×</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+    <div id="modal-actions" class="modal-actions"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
