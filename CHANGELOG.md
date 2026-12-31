@@ -36,3 +36,10 @@ Das Cloud-Verschlüsselungspasswort ist unabhängig vom Login-Passwort. Die E-Ma
 - Das nachträgliche Auswählen oder Wechseln einer Notentabelle lässt alle Schülerpunkte unverändert.
 - Exportierte JSON-Sicherungsdateien sind verpflichtend mit AES-256-GCM verschlüsselt; der Schlüssel wird mit PBKDF2-SHA-256 (310.000 Iterationen) abgeleitet. Ein einheitliches Passwort wird auf jedem Gerät über einen lokalen Prüfwert abgesichert, ohne das Passwort selbst zu speichern.
 - Hilfe um Hinweise zu Namenslisten, Übertragungslogik und Backup-Passwortschutz ergänzt.
+
+
+## Version 0.8.3
+- Untere Hauptnavigation neu gestaltet: drei gleichmäßig verteilte, zentrierte Symbole mit größeren Touch-Flächen.
+- Aktiver Bereich in Punkter-Blau mit dezenter Markierung; inaktive Bereiche bleiben zurückhaltend grau.
+- iOS-Safe-Area, Tastaturfokus und Touch-Rückmeldung der Navigation verbessert.
+- Navigationsschaltflächen mit zugänglichen Bezeichnungen ergänzt.
