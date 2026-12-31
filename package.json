@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "vite",
     "test": "node tests/core.test.js"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
   }
 }
