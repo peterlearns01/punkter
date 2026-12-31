@@ -1,4 +1,4 @@
-const CACHE = "punkter-v0.8.1";
+const CACHE = "punkter-v0.8.2";
 const CORE = [
   "./", "./index.html", "./manifest.json", "./css/app.css",
   "./js/app.js", "./js/db.js", "./js/calculator.js", "./js/grading.js",

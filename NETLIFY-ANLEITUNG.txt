@@ -1,4 +1,4 @@
-Punkter• – Version 0.8.1
+Punkter• – Version 0.8.2
 
 Diese Version ist eine rein lokale Web-App ohne Benutzerkonto, Cloud-Synchronisierung oder Netlify Functions.
 

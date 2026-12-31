@@ -21,12 +21,12 @@ export function renderResultTable(root,list,gradeTable,onChange){
   rows.forEach((row,rowIndex)=>{
     const tr=document.createElement("tr");
     const nameTd=document.createElement("td");
-    const name=document.createElement("input");name.className="cell-input name-cell";name.value=row.name||"";name.placeholder="Name";name.setAttribute("aria-label",`Name Zeile ${rowIndex+1}`);
+    const name=document.createElement("input");name.id=`entry-name-${row.id}`;name.name=name.id;name.className="cell-input name-cell";name.value=row.name||"";name.placeholder="Name";name.setAttribute("aria-label",`Name Zeile ${rowIndex+1}`);
     name.addEventListener("change",()=>onChange(row.id,{name:name.value}));
     nameTd.append(name);tr.append(nameTd);
     taskHeaders.forEach((h,i)=>{
       const td=document.createElement("td");
-      const input=document.createElement("input");input.className="cell-input";input.inputMode="decimal";input.value=row.points?.[i]===null||row.points?.[i]===undefined?"":String(row.points[i]);input.setAttribute("aria-label",`${h.label} Punkte Zeile ${rowIndex+1}`);
+      const input=document.createElement("input");input.id=`entry-points-${row.id}-${i}`;input.name=input.id;input.className="cell-input";input.inputMode="decimal";input.value=row.points?.[i]===null||row.points?.[i]===undefined?"":String(row.points[i]);input.setAttribute("aria-label",`${h.label} Punkte Zeile ${rowIndex+1}`);
       const n=Number(row.points?.[i]??0);
       if(n>h.max||n<0)input.classList.add("over");else if(h.extra)input.classList.add("extra");
       input.addEventListener("focus",()=>input.select());

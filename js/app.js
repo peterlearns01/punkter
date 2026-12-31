@@ -272,7 +272,9 @@ async function deleteList(id){
 }
 
 function taskRowHTML(task,index,kind){
-  return `<div class="task-editor-row" data-kind="${kind}" data-id="${escapeHTML(task.id)}"><span class="task-label">${kind==="regular"?"Aufgabe":"Zusatzaufgabe"} ${index+1}</span><input type="number" min="0.01" step="0.01" class="task-max" value="${escapeHTML(task.max)}" aria-label="Maximalpunkte"><button type="button" class="remove-task" title="Aufgabe entfernen" aria-label="Aufgabe entfernen">×</button></div>`;
+  const fieldId=`task-max-${kind}-${escapeHTML(task.id)}`;
+  const label=`${kind==="regular"?"Aufgabe":"Zusatzaufgabe"} ${index+1}`;
+  return `<div class="task-editor-row" data-kind="${kind}" data-id="${escapeHTML(task.id)}"><label class="task-label" for="${fieldId}">${label}</label><input id="${fieldId}" name="${fieldId}" type="number" min="0.01" step="0.01" class="task-max" value="${escapeHTML(task.max)}" aria-label="${label} Maximalpunkte"><button type="button" class="remove-task" title="Aufgabe entfernen" aria-label="Aufgabe entfernen">×</button></div>`;
 }
 function openListEditor(id=null){
   const original=id?lists.find(l=>l.id===id):null;
@@ -383,7 +385,7 @@ function openHelp(){
     <h3>6. Namenslisten und Notentabellen verwalten</h3><p>Unter <strong>Einstellungen</strong> kannst du mehrere Namenslisten und Notentabellen anlegen, bearbeiten und wiederverwenden. Namen werden zeilenweise eingetragen. Geeignet sind zum Beispiel „Nachname, Vorname“ oder Initialen.</p>
     <h3>7. Datensicherung und Passwortschutz</h3><p>Lege direkt hier ein lokales Backup an. Diese lokalen Sicherungen bleiben auf diesem Gerät und benötigen kein Passwort. Über „Daten exportieren“ erstellst du eine Sicherungsdatei für OneDrive, iCloud oder den Gerätewechsel. Jede exportierte JSON-Sicherungsdatei wird mit deinem Backup-Passwort verschlüsselt. Verwende für alle Sicherungsdateien dasselbe Passwort.</p><p>Beim ersten Export legst du das Passwort fest und bestätigst es. Bei weiteren Exporten und beim Import gibst du es erneut ein. Das Passwort wird weder in der App noch in der Datei gespeichert. Ohne das richtige Passwort ist eine Wiederherstellung nicht möglich. Wenn du es vergisst, können die exportierten Dateien nicht entschlüsselt werden.</p><p>Vor einem Import oder einer Wiederherstellung wird der aktuelle Datenbestand automatisch lokal gesichert. Der Import ersetzt anschließend den gesamten Datenbestand. Lokale Backups lassen sich wiederherstellen, umbenennen und löschen.</p>
     <h3>8. Darstellung</h3><p>Der Dunkelmodus lässt sich unter Einstellungen ein- und ausschalten.</p>
-    <p class="help-version">Punkter• · Version 0.8.1</p>
+    <p class="help-version">Punkter• · Version 0.8.2</p>
   </div>`;
   showModal("Hilfe – Punkter•",html,[{label:"Schließen",primary:true,onClick:closeModal}]);
 }
@@ -482,7 +484,7 @@ function openGradeEditor(id=null){
   ]);
   const root=$("#grade-rows");
   const gradesFor=()=>$("#grade-scale").value==="tendency"?TENDENCY_GRADES:WHOLE_GRADES;
-  const rowHTML=(r={percent:"",grade:gradesFor()[0]})=>`<div class="grade-row" data-row><input class="grade-percent" type="number" min="0" max="100" step="0.1" value="${escapeHTML(r.percent)}" aria-label="Prozentgrenze"><select class="grade-value" aria-label="Note">${gradesFor().map(g=>`<option value="${g}" ${g===r.grade?"selected":""}>${g}</option>`).join("")}</select><button type="button" class="remove-grade" aria-label="Grenze entfernen">×</button></div>`;
+  const rowHTML=(r={percent:"",grade:gradesFor()[0]})=>{const rowId=uid();return `<div class="grade-row" data-row><input id="grade-percent-${rowId}" name="grade-percent-${rowId}" class="grade-percent" type="number" min="0" max="100" step="0.1" value="${escapeHTML(r.percent)}" aria-label="Prozentgrenze"><select id="grade-value-${rowId}" name="grade-value-${rowId}" class="grade-value" aria-label="Note">${gradesFor().map(g=>`<option value="${g}" ${g===r.grade?"selected":""}>${g}</option>`).join("")}</select><button type="button" class="remove-grade" aria-label="Grenze entfernen">×</button></div>`;};
   function renderRows(rows){root.innerHTML=rows.map(rowHTML).join("");}
   function sortRowsAndFocus(row){
     const rows=[...root.querySelectorAll(".grade-row[data-row]")];

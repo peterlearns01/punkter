@@ -1,4 +1,4 @@
-# Punkter• 0.8.1
+# Punkter• 0.8.2
 
 Punkter• ist ein schlanker, lokal arbeitender Punkterechner für die Korrektur von Klassenarbeiten. Es gibt keine Benutzerkonten und keine Cloud-Synchronisierung. Jeder Browser bzw. jedes Gerät besitzt seinen eigenen lokalen Datenbestand.
 
