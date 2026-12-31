@@ -34,8 +34,13 @@ h1{font-size:25px;letter-spacing:-.6px;margin:4px 0}.muted{color:var(--muted);fo
 .calc-key:active{transform:translateY(1px);box-shadow:none}
 .calc-key.utility{background:#eceff1;font-size:18px}.calc-key.operator{background:#e9ecee}.calc-key.plus-key{grid-column:4;grid-row:3 / span 2}.calc-key.zero-key{grid-column:1;grid-row:5}.calc-key.decimal-key{grid-column:2;grid-row:5}.calc-key.half-key{grid-column:3;grid-row:5}.calc-key.equals-key{grid-column:4;grid-row:5}.calc-key.transfer-key{grid-column:4;grid-row:5;background:#c7dfce;color:#24683c;font-size:24px;border-color:#aacbb4}.calc-key.transfer-key:disabled{background:#e7e9e9;color:#92999e;border-color:#d4d8da;opacity:1}
 .calculator-hint{font-size:11px;color:#697179;text-align:center;padding:11px 4px 0;min-height:28px}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(250,251,252,.96);backdrop-filter:blur(14px);border-top:1px solid #dce0e3;display:grid;grid-template-columns:repeat(3,1fr)}
-.nav-item{border:0;background:transparent;color:#858d94;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 4px;font-size:11px;font-weight:600}.nav-icon{width:23px;height:23px;line-height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav-item.active{color:#27323b}.nav-item.active .nav-icon{font-weight:800}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);padding:6px 18px calc(6px + env(safe-area-inset-bottom));background:rgba(250,251,252,.97);backdrop-filter:blur(16px);border-top:1px solid #dce0e3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.nav-item{position:relative;min-width:48px;min-height:54px;border:0;border-radius:14px;background:transparent;color:#89939c;display:flex;align-items:center;justify-content:center;padding:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .18s ease,background-color .18s ease}
+.nav-icon{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:#15579a;background:rgba(21,87,154,.07)}
+.nav-item.active::after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;border-radius:50%;background:currentColor;transform:translateX(-50%)}
+.nav-item:focus-visible{outline:2px solid #15579a;outline-offset:2px}
+.nav-item:active{background:rgba(21,87,154,.12)}
 .hidden{display:none!important}
 .primary-button,.secondary-button,.small-button{border-radius:11px;padding:11px 14px;font-weight:650;font-size:13px;border:1px solid transparent}
 .primary-button{background:#303a43;color:#fff}.primary-button.compact{padding:9px 13px}.secondary-button,.small-button{background:#fff;border-color:var(--line);color:#39434b}.small-button{padding:7px 10px;font-size:12px}
@@ -104,7 +109,7 @@ h1{font-size:25px;letter-spacing:-.6px;margin:4px 0}.muted{color:var(--muted);fo
 :root[data-theme="dark"] .calc-key.transfer-key{background:#244b35;color:#b9e4c7;border-color:#38684b}
 :root[data-theme="dark"] .calc-key.transfer-key:disabled{background:#303941;color:#87929c;border-color:#46515a}
 :root[data-theme="dark"] .bottom-nav{background:rgba(27,34,41,.96);border-color:#39434d}
-:root[data-theme="dark"] .nav-item{color:#9ba7b1}:root[data-theme="dark"] .nav-item.active{color:#f1f4f6}
+:root[data-theme="dark"] .nav-item{color:#9ba7b1}:root[data-theme="dark"] .nav-item.active{color:#82b8ed;background:rgba(130,184,237,.11)}
 :root[data-theme="dark"] .table-card,:root[data-theme="dark"] .utility-card,:root[data-theme="dark"] .list-card,:root[data-theme="dark"] .empty-state,:root[data-theme="dark"] .empty-list-note{background:#222b33;border-color:#3a4650;color:#e7ebef}
 :root[data-theme="dark"] .result-table th,:root[data-theme="dark"] .result-table td{background:#222b33;border-color:#36414b;color:#e2e8ed}
 :root[data-theme="dark"] .result-table th{background:#2c3741;color:#b7c1ca}
